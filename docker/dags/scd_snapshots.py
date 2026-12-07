@@ -28,6 +28,13 @@ with DAG(
         task_id="dbt_run_marts",
         bash_command="cd /opt/airflow/banking_dbt && dbt run --select marts --profiles-dir /opt/airflow/banking_dbt"
     )
+    dbt_run_tests = BashOperator(
+        task_id="dbt_run_tests",
+        bash_command="cd /opt/airflow/banking_dbt && dbt test --profiles-dir /opt/airflow/banking_dbt"
+    )
+    dbt_generate_docs = BashOperator(
+        task_id="dbt_generate_docs",
+        bash_command="cd /opt/airflow/banking_dbt && dbt docs generate --profiles-dir /opt/airflow/banking_dbt"
+    )
 
-
-    dbt_snapshot >> dbt_run_marts
+    dbt_snapshot >> dbt_run_marts >> dbt_run_tests >> dbt_generate_docs

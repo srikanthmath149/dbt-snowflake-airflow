@@ -11,5 +11,9 @@ SELECT
     t.transaction_time,
     CURRENT_TIMESTAMP AS load_timestamp
 FROM {{ ref('stg_transactions') }} t
-LEFT JOIN {{ ref('stg_accounts') }} a
+LEFT JOIN {{ ref('dim_accounts') }} a
     ON t.account_id = a.account_id
+    AND a.is_current = TRUE
+INNER JOIN {{ ref( 'dim_customers') }} b
+    ON a.customer_id = b.customer_id
+    AND b.is_current = TRUE

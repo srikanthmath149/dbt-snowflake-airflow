@@ -245,6 +245,23 @@ services:
       SNOWFLAKE_DATABASE: ${SNOWFLAKE_DATABASE:-BANKING_DB}
       SNOWFLAKE_SCHEMA: ${SNOWFLAKE_SCHEMA:-MARTS}
 
+  dbt-docs:
+    image: python:3.12-slim
+    restart: unless-stopped
+    command:
+      - python
+      - -m
+      - http.server
+      - "8082"
+      - --bind
+      - 0.0.0.0
+      - --directory
+      - /usr/app/target
+    ports:
+      - "127.0.0.1:${DBT_DOCS_HOST_PORT:-8082}:8082"
+    volumes:
+      - ./banking_dbt/target:/usr/app/target:ro
+
   # ----------------------------------------
   # AIRFLOW API SERVER / UI
   # ----------------------------------------
