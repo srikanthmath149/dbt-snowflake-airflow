@@ -227,6 +227,25 @@ services:
       - minio_data:/data
 
   # ----------------------------------------
+  # SNOWFLAKE STREAMLIT DASHBOARD
+  # ----------------------------------------
+  streamlit:
+    build:
+      context: ./streamlit_app
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${STREAMLIT_HOST_PORT:-8501}:8501"
+    environment:
+      SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT:-}
+      SNOWFLAKE_USER: ${SNOWFLAKE_USER:-}
+      SNOWFLAKE_PASSWORD: ${SNOWFLAKE_PASSWORD:-}
+      SNOWFLAKE_ROLE: ${SNOWFLAKE_ROLE:-TPCH_DEV_ROLE}
+      SNOWFLAKE_WAREHOUSE: ${SNOWFLAKE_WAREHOUSE:-BANKING_WH}
+      SNOWFLAKE_DATABASE: ${SNOWFLAKE_DATABASE:-BANKING_DB}
+      SNOWFLAKE_SCHEMA: ${SNOWFLAKE_SCHEMA:-MARTS}
+
+  # ----------------------------------------
   # AIRFLOW API SERVER / UI
   # ----------------------------------------
   airflow-apiserver:
