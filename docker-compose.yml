@@ -111,7 +111,7 @@ services:
       - banking-postgres-volume:/var/lib/postgresql/data
       - ./postgres/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
     ports:
-      - "5433:5432"
+      - "5432:5432"
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_DB}"]
       interval: 10s
